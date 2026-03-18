@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garg Propmart – Real Estate | Gaur Yamuna City</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #0D1B2A;
+  --navy2:       #1A2E42;
+  --navy3:       #253D56;
+  --blue:        #1A5F8A;
+  --blue-light:  #2A80B8;
+  --blue-pale:   #E8F4FF;
+  --gold:        #C9922A;
+  --gold-light:  #E8B95A;
+  --gold-pale:   #FFF4E0;
+  --white:       #FAFBFC;
+  --offwhite:    #F4F7FA;
+  --muted:       #6B8099;
+  --border:      rgba(26,95,138,0.15);
+  --border-gold: rgba(201,146,42,0.25);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Outfit', sans-serif;
+  font-weight:300;
+  background:var(--white);
+  color:var(--navy);
+  overflow-x:hidden;
+}
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--navy); }
+::-webkit-scrollbar-thumb { background:var(--blue-light); }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:300;
+  padding:22px 56px;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:all 0.4s;
+}
+nav.scrolled {
+  background:rgba(13,27,42,0.97);
+  backdrop-filter:blur(14px);
+  padding:15px 56px;
+  border-bottom:1px solid rgba(26,95,138,0.2);
+  box-shadow:0 4px 24px rgba(0,0,0,0.2);
+}
+.nav-logo { text-decoration:none; display:flex; align-items:center; gap:12px; }
+.nav-logo-icon {
+  width:38px; height:38px;
+  background:linear-gradient(135deg, var(--blue), var(--blue-light));
+  display:flex; align-items:center; justify-content:center;
+  border-radius:4px;
+  flex-shrink:0;
+}
+.nav-logo-text {}
+.nav-logo-main {
+  font-family:'Fraunces', serif;
+  font-size:1.15rem; font-weight:500;
+  color:#fff; letter-spacing:0.02em; display:block; line-height:1.15;
+}
+.nav-logo-sub {
+  font-size:0.6rem; font-weight:300;
+  letter-spacing:0.35em; text-transform:uppercase;
+  color:rgba(255,255,255,0.4); display:block; margin-top:1px;
+}
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  font-size:0.7rem; font-weight:400;
+  letter-spacing:0.2em; text-transform:uppercase;
+  color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.3s;
+}
+.nav-links a:hover { color:var(--gold-light); }
+.nav-cta {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gold); color:var(--navy);
+  font-size:0.68rem; font-weight:500;
+  letter-spacing:0.2em; text-transform:uppercase;
+  padding:10px 22px; text-decoration:none; border-radius:3px;
+  transition:all 0.3s;
+}
+.nav-cta:hover { background:var(--gold-light); }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  background:var(--navy);
+  position:relative; overflow:hidden;
+  display:flex; align-items:center;
+}
+/* Animated building skyline background */
+.hero-skyline {
+  position:absolute; bottom:0; left:0; right:0;
+  height:65%; pointer-events:none;
+}
+.hero-glow {
+  position:absolute; top:0; left:0; right:0; bottom:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 60% 20%, rgba(26,95,138,0.25) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(201,146,42,0.08) 0%, transparent 55%);
+  pointer-events:none;
+}
+.hero-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(26,95,138,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,95,138,0.06) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-content {
+  position:relative; z-index:2;
+  padding:0 10% 0 8%;
+  max-width:700px;
+  animation:fadeUp 1s ease both;
+}
+.hero-badge {
+  display:inline-flex; align-items:center; gap:9px;
+  border:1px solid rgba(201,146,42,0.35);
+  background:rgba(201,146,42,0.08);
+  padding:6px 16px; border-radius:50px;
+  margin-bottom:28px;
+}
+.hero-badge-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:var(--gold);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1);}
+  50%{opacity:0.5;transform:scale(0.75);}
+}
+.hero-badge span {
+  font-size:0.64rem; font-weight:400;
+  letter-spacing:0.28em; text-transform:uppercase;
+  color:rgba(232,185,90,0.85);
+}
+.hero-eyebrow {
+  font-size:0.7rem; font-weight:300;
+  letter-spacing:0.4em; text-transform:uppercase;
+  color:var(--blue-light); margin-bottom:16px;
+}
+.hero-title {
+  font-family:'Fraunces', serif;
+  font-size:clamp(3rem, 6.5vw, 5.2rem);
+  font-weight:300; line-height:1.05;
+  color:#fff; margin-bottom:12px;
+  letter-spacing:-0.01em;
+}
+.hero-title em { font-style:italic; color:var(--gold-light); }
+.hero-title span { display:block; }
+.hero-sub {
+  font-family:'Fraunces', serif;
+  font-size:clamp(1rem, 2vw, 1.35rem);
+  font-weight:300; font-style:italic;
+  color:rgba(255,255,255,0.4); margin-bottom:36px;
+  letter-spacing:0.02em;
+}
+.hero-desc {
+  font-size:0.9rem; line-height:1.8; font-weight:300;
+  color:rgba(255,255,255,0.45); max-width:460px;
+  margin-bottom:44px;
+}
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn-gold {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--gold); color:var(--navy);
+  font-size:0.72rem; font-weight:500;
+  letter-spacing:0.2em; text-transform:uppercase;
+  padding:15px 30px; text-decoration:none; border-radius:3px;
+  transition:all 0.3s;
+}
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-1px); }
+.btn-outline-white {
+  display:inline-flex; align-items:center; gap:9px;
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.65);
+  font-size:0.72rem; font-weight:300;
+  letter-spacing:0.2em; text-transform:uppercase;
+  padding:15px 30px; text-decoration:none; border-radius:3px;
+  transition:all 0.3s;
+}
+.btn-outline-white:hover { border-color:var(--gold-light); color:var(--gold-light); }
+
+/* Hero right side floating card */
+.hero-card-wrap {
+  position:absolute; right:7%; top:50%; transform:translateY(-50%);
+  z-index:2; animation:fadeUp 1s ease 0.4s both;
+}
+.hero-stat-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(26,95,138,0.25);
+  border-radius:8px; padding:32px 28px;
+  backdrop-filter:blur(12px);
+  width:240px;
+}
+.hero-stat-card::before {
+  content:''; display:block; height:3px;
+  background:linear-gradient(to right, var(--gold), var(--blue-light));
+  border-radius:3px 3px 0 0;
+  margin:-32px -28px 28px;
+}
+.hsc-row {
+  display:flex; flex-direction:column;
+  padding:14px 0; border-bottom:1px solid rgba(26,95,138,0.15);
+}
+.hsc-row:last-child { border-bottom:none; padding-bottom:0; }
+.hsc-label {
+  font-size:0.6rem; font-weight:400;
+  letter-spacing:0.3em; text-transform:uppercase;
+  color:rgba(255,255,255,0.3); margin-bottom:5px;
+}
+.hsc-val {
+  font-family:'Fraunces', serif;
+  font-size:1rem; color:#fff; font-weight:400;
+}
+.hsc-val span { color:var(--gold-light); }
+
+/* ── TICKER ── */
+.ticker {
+  background:linear-gradient(to right, var(--navy2), var(--blue), var(--navy2));
+  padding:13px 0; overflow:hidden;
+}
+.ticker-track {
+  display:inline-flex;
+  animation:ticker 28s linear infinite;
+}
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item {
+  display:inline-flex; align-items:center; gap:22px;
+  padding:0 22px; font-size:0.7rem; font-weight:300;
+  letter-spacing:0.28em; text-transform:uppercase;
+  color:rgba(255,255,255,0.7);
+}
+.ticker-dot { width:4px; height:4px; background:var(--gold); border-radius:50%; }
+
+/* ── STATS ── */
+.stats {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  background:var(--offwhite);
+  border-bottom:1px solid var(--border);
+}
+.stat-item {
+  padding:52px 36px; text-align:center;
+  border-right:1px solid var(--border);
+  position:relative; overflow:hidden;
+  transition:background 0.3s;
+}
+.stat-item:last-child { border-right:none; }
+.stat-item:hover { background:var(--blue-pale); }
+.stat-num {
+  font-family:'Fraunces', serif;
+  font-size:3rem; font-weight:400; color:var(--blue); line-height:1;
+}
+.stat-label {
+  font-size:0.65rem; font-weight:400;
+  letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--muted); margin-top:8px;
+}
+
+/* ── SECTION COMMON ── */
+.stag {
+  display:inline-flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.stag span {
+  font-size:0.64rem; font-weight:400;
+  letter-spacing:0.42em; text-transform:uppercase; color:var(--blue);
+}
+.stag::before,.stag::after {
+  content:''; display:block; width:22px; height:1px;
+  background:var(--blue); opacity:0.5;
+}
+.sh {
+  font-family:'Fraunces', serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:300; line-height:1.15; color:var(--navy);
+}
+.sh em { font-style:italic; color:var(--blue); }
+.sh-w { color:#fff; }
+.sh-w em { color:var(--gold-light); }
+
+/* ── ABOUT ── */
+.about {
+  display:grid; grid-template-columns:1fr 1fr;
+}
+.about-left {
+  background:var(--navy); padding:100px 72px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.about-left::after {
+  content:''; position:absolute; bottom:-60px; right:-60px;
+  width:300px; height:300px; border-radius:50%;
+  border:1px solid rgba(26,95,138,0.1);
+  pointer-events:none;
+}
+.about-right {
+  background:var(--white); padding:100px 72px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+/* Building SVG in about left */
+.about-illustration {
+  margin-bottom:36px; position:relative; z-index:1;
+}
+.about-body {
+  font-family:'Fraunces', serif;
+  font-size:1.05rem; font-style:italic; line-height:1.9;
+  color:rgba(255,255,255,0.5); margin-top:22px;
+}
+.about-feature {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px 0; border-bottom:1px solid var(--border);
+}
+.about-feature:first-of-type { border-top:1px solid var(--border); margin-top:36px; }
+.af-icon {
+  width:38px; height:38px; background:var(--blue-pale);
+  border:1px solid var(--border); border-radius:5px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--blue); flex-shrink:0; margin-top:2px;
+  transition:background 0.3s;
+}
+.about-feature:hover .af-icon { background:var(--blue); color:#fff; }
+.af-text h4 {
+  font-family:'Fraunces', serif;
+  font-size:1rem; color:var(--navy); margin-bottom:4px;
+}
+.af-text p { font-size:0.8rem; line-height:1.7; color:var(--muted); }
+
+/* ── SERVICES ── */
+.services { background:var(--offwhite); padding:100px 60px; text-align:center; }
+.services-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1px; background:var(--border); margin-top:60px;
+}
+.svc-card {
+  background:var(--white); padding:48px 36px; text-align:left;
+  position:relative; overflow:hidden; transition:all 0.4s;
+}
+.svc-card::after {
+  content:''; position:absolute; left:0; bottom:0; width:0; height:3px;
+  background:linear-gradient(to right, var(--gold), var(--blue-light));
+  transition:width 0.5s;
+}
+.svc-card:hover::after { width:100%; }
+.svc-card:hover { background:var(--navy); }
+.svc-num {
+  font-family:'Fraunces', serif;
+  font-size:3.5rem; color:rgba(26,95,138,0.07);
+  line-height:1; margin-bottom:14px; transition:color 0.4s;
+}
+.svc-card:hover .svc-num { color:rgba(26,95,138,0.05); }
+.svc-icon {
+  width:46px; height:46px; background:var(--blue-pale);
+  border:1px solid var(--border); border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--blue); margin-bottom:20px; transition:all 0.4s;
+}
+.svc-card:hover .svc-icon { background:var(--gold); color:var(--navy); border-color:var(--gold); }
+.svc-card h3 {
+  font-family:'Fraunces', serif;
+  font-size:1.25rem; color:var(--navy); margin-bottom:12px;
+  transition:color 0.4s;
+}
+.svc-card:hover h3 { color:#fff; }
+.svc-card p { font-size:0.82rem; line-height:1.75; color:var(--muted); transition:color 0.4s; }
+.svc-card:hover p { color:rgba(255,255,255,0.4); }
+
+/* ── PROPERTY TYPES ── */
+.prop-types {
+  background:var(--navy2); padding:100px 60px;
+  position:relative; overflow:hidden;
+}
+.prop-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:2px; background:rgba(26,95,138,0.2); margin-top:60px;
+}
+.prop-card {
+  padding:44px 28px; position:relative;
+  background:rgba(13,27,42,0.7); transition:background 0.4s;
+  cursor:default; overflow:hidden;
+}
+.prop-card:hover { background:rgba(26,95,138,0.2); }
+.prop-card-icon {
+  width:56px; height:56px; border-radius:50%;
+  border:1px solid rgba(26,95,138,0.35);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:20px; color:var(--blue-light);
+  transition:all 0.4s;
+}
+.prop-card:hover .prop-card-icon {
+  border-color:var(--gold); color:var(--gold);
+}
+.prop-card h4 {
+  font-family:'Fraunces', serif;
+  font-size:1.1rem; color:#fff; margin-bottom:10px;
+}
+.prop-card p { font-size:0.78rem; line-height:1.7; color:rgba(255,255,255,0.3); }
+.prop-card-tag {
+  display:inline-block; margin-top:18px;
+  font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--gold); opacity:0.7; transition:opacity 0.4s;
+}
+.prop-card:hover .prop-card-tag { opacity:1; }
+
+/* ── PROCESS ── */
+.process { background:var(--white); padding:100px 60px; text-align:center; }
+.process-steps {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:0; margin-top:64px; position:relative;
+}
+.process-steps::before {
+  content:''; position:absolute;
+  top:34px; left:12.5%; right:12.5%; height:1px;
+  background:linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+}
+.process-step { padding:0 28px; text-align:center; }
+.step-circle {
+  width:70px; height:70px; border-radius:50%;
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 24px;
+  background:var(--white); position:relative; z-index:1;
+  font-family:'Fraunces', serif;
+  font-size:1.4rem; color:var(--blue);
+  transition:all 0.4s;
+}
+.process-step:hover .step-circle {
+  background:var(--blue); color:#fff; border-color:var(--blue);
+}
+.step-title {
+  font-family:'Fraunces', serif;
+  font-size:1.1rem; color:var(--navy); margin-bottom:10px;
+}
+.step-desc { font-size:0.78rem; line-height:1.7; color:var(--muted); }
+
+/* ── WHY US ── */
+.why {
+  background:var(--navy); padding:100px 60px;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px;
+  align-items:center;
+}
+.why-list { margin-top:40px; }
+.why-item {
+  display:flex; gap:18px; align-items:flex-start;
+  padding:22px 0; border-bottom:1px solid rgba(26,95,138,0.15);
+}
+.why-item:first-child { border-top:1px solid rgba(26,95,138,0.15); }
+.why-n {
+  font-family:'Fraunces', serif;
+  font-size:2rem; color:rgba(26,95,138,0.2);
+  line-height:1; width:36px; flex-shrink:0;
+}
+.why-item h4 {
+  font-family:'Fraunces', serif;
+  font-size:1rem; color:#fff; margin-bottom:6px;
+}
+.why-item p { font-size:0.8rem; line-height:1.7; color:rgba(255,255,255,0.35); }
+.why-visual {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(26,95,138,0.2);
+  border-radius:6px; overflow:hidden;
+}
+.why-visual-top {
+  padding:44px; position:relative; overflow:hidden;
+}
+.why-visual-top::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(to right, var(--gold), var(--blue-light));
+}
+.why-quote {
+  font-family:'Fraunces', serif;
+  font-size:1.35rem; font-style:italic;
+  color:#fff; line-height:1.6; margin-bottom:16px;
+}
+.why-cite {
+  font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--gold);
+}
+.why-mini-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1px; background:rgba(26,95,138,0.15);
+}
+.wmg-item {
+  background:rgba(13,27,42,0.6); padding:24px 28px; text-align:center;
+}
+.wmg-num {
+  font-family:'Fraunces', serif;
+  font-size:1.8rem; color:var(--gold-light); line-height:1;
+}
+.wmg-label {
+  font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:rgba(255,255,255,0.28); margin-top:6px;
+}
+
+/* ── LOCATION HIGHLIGHT ── */
+.location-strip {
+  background:var(--gold);
+  padding:60px;
+  display:grid; grid-template-columns:1fr auto;
+  align-items:center; gap:40px;
+}
+.ls-title {
+  font-family:'Fraunces', serif;
+  font-size:clamp(1.5rem,3vw,2.5rem);
+  font-weight:300; color:var(--navy); line-height:1.2;
+}
+.ls-title em { font-style:italic; }
+.ls-desc { font-size:0.88rem; color:rgba(13,27,42,0.6); margin-top:10px; line-height:1.7; }
+.ls-right { display:flex; flex-direction:column; gap:10px; }
+
+/* ── CONTACT / VISIT ── */
+.contact { display:grid; grid-template-columns:1fr 1fr; }
+.contact-map {
+  background:var(--navy2); min-height:540px;
+  position:relative; overflow:hidden;
+}
+.contact-details {
+  background:var(--navy); padding:80px 64px;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.ci {
+  display:flex; gap:16px; align-items:flex-start; margin-bottom:26px;
+}
+.ci-icon {
+  width:38px; height:38px;
+  background:rgba(26,95,138,0.12);
+  border:1px solid rgba(26,95,138,0.2);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; color:var(--blue-light); border-radius:4px;
+  transition:background 0.3s;
+}
+.ci:hover .ci-icon { background:rgba(26,95,138,0.25); }
+.ci-text small {
+  font-size:0.6rem; font-weight:400;
+  letter-spacing:0.38em; text-transform:uppercase;
+  color:var(--blue-light); display:block; margin-bottom:5px;
+}
+.ci-text span, .ci-text a {
+  font-family:'Fraunces', serif;
+  font-size:1rem; color:rgba(255,255,255,0.7);
+  line-height:1.6; text-decoration:none; display:block;
+  transition:color 0.3s;
+}
+.ci-text a:hover { color:var(--gold-light); }
+.contact-ctas { display:flex; gap:12px; margin-top:36px; flex-wrap:wrap; }
+.cta-call {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--blue); color:#fff; border-radius:3px;
+  font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+  padding:13px 22px; text-decoration:none; transition:all 0.3s;
+}
+.cta-call:hover { background:var(--blue-light); }
+.cta-wa {
+  display:inline-flex; align-items:center; gap:8px;
+  background:#25D366; color:#fff; border-radius:3px;
+  font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+  padding:13px 22px; text-decoration:none; transition:all 0.3s;
+}
+.cta-wa:hover { background:#1ebd5a; }
+
+/* ── HOURS ── */
+.hours-section {
+  background:var(--offwhite); padding:80px 60px;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+}
+.hours-table { margin-top:40px; }
+.hours-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 0; border-bottom:1px solid var(--border);
+}
+.hours-row:first-child { border-top:1px solid var(--border); }
+.hday { font-size:0.82rem; font-weight:400; color:var(--muted); }
+.htime {
+  font-family:'Fraunces', serif;
+  font-size:0.9rem; color:var(--blue); text-align:right;
+}
+.hbadge {
+  display:inline-block; padding:2px 8px;
+  background:rgba(201,146,42,0.1); border:1px solid rgba(201,146,42,0.25);
+  color:var(--gold); font-size:0.58rem;
+  letter-spacing:0.2em; text-transform:uppercase; border-radius:3px; margin-left:6px;
+}
+/* Hours visual side */
+.hours-visual-box {
+  background:var(--navy);
+  padding:48px 40px; border-radius:6px;
+  position:relative; overflow:hidden;
+}
+.hours-visual-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(to right, var(--gold), var(--blue-light));
+}
+
+/* ── FAQ ── */
+.faq {
+  background:var(--white); padding:100px 60px;
+  display:grid; grid-template-columns:1fr 2fr; gap:80px;
+}
+.faq-item { border-bottom:1px solid var(--border); }
+.faq-item:first-child { border-top:1px solid var(--border); }
+.faq-q {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 0; cursor:pointer; gap:14px;
+  font-family:'Fraunces', serif;
+  font-size:1rem; color:var(--navy); user-select:none; transition:color 0.3s;
+}
+.faq-q:hover { color:var(--blue); }
+.faq-plus {
+  width:22px; height:22px; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--blue); border-radius:3px; flex-shrink:0; transition:transform 0.3s;
+}
+.faq-item.open .faq-plus { transform:rotate(45deg); }
+.faq-a {
+  max-height:0; overflow:hidden;
+  font-size:0.84rem; line-height:1.8; color:var(--muted);
+  transition:max-height 0.4s ease, padding 0.4s;
+}
+.faq-item.open .faq-a { max-height:180px; padding-bottom:18px; }
+
+/* ── FOOTER ── */
+footer { background:var(--navy); border-top:1px solid rgba(26,95,138,0.12); }
+.footer-top {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:48px; padding:72px 60px 52px;
+}
+.footer-brand h3 {
+  font-family:'Fraunces', serif;
+  font-size:1.5rem; color:#fff; margin-bottom:4px;
+}
+.footer-brand h3 em { font-style:italic; color:var(--gold-light); }
+.footer-brand p { font-size:0.8rem; line-height:1.8; color:rgba(255,255,255,0.25); margin-top:14px; max-width:260px; }
+.footer-col h4 {
+  font-size:0.62rem; letter-spacing:0.38em; text-transform:uppercase;
+  color:var(--gold-light); margin-bottom:18px;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+.footer-col ul li { font-size:0.8rem; color:rgba(255,255,255,0.28); }
+.footer-col ul a { font-size:0.8rem; color:rgba(255,255,255,0.28); text-decoration:none; transition:color 0.3s; }
+.footer-col ul a:hover { color:var(--gold-light); }
+.footer-bottom {
+  padding:20px 60px; border-top:1px solid rgba(26,95,138,0.08);
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+}
+.footer-copy { font-size:0.68rem; color:rgba(255,255,255,0.15); letter-spacing:0.1em; }
+.footer-tagline {
+  font-family:'Fraunces', serif; font-style:italic;
+  font-size:0.88rem; color:rgba(201,146,42,0.35);
+}
+
+/* ── FLOATING PILLS ── */
+.floating-pills {
+  position:fixed; bottom:30px; right:26px;
+  display:flex; flex-direction:column; gap:11px; z-index:500;
+}
+.fpill {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:13px 20px; border-radius:50px;
+  text-decoration:none; font-family:'Outfit', sans-serif;
+  font-size:0.78rem; font-weight:400; letter-spacing:0.06em;
+  box-shadow:0 6px 24px rgba(0,0,0,0.25);
+  white-space:nowrap; transition:all 0.3s ease;
+}
+.fpill:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(0,0,0,0.35); }
+.fpill-call { background:linear-gradient(135deg, var(--blue), var(--blue-light)); color:#fff; }
+.fpill-wa   { background:linear-gradient(135deg, #128C4A, #25D366); color:#fff; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(36px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav { padding:16px 24px; }
+  nav.scrolled { padding:12px 24px; }
+  .nav-links,.nav-cta { display:none; }
+  .hero-card-wrap { display:none; }
+  .hero-content { padding:0 7%; max-width:100%; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .about { grid-template-columns:1fr; }
+  .about-left,.about-right { padding:72px 36px; }
+  .services { padding:72px 24px; }
+  .services-grid { grid-template-columns:1fr; }
+  .prop-types { padding:72px 36px; }
+  .prop-grid { grid-template-columns:repeat(2,1fr); }
+  .process { padding:72px 36px; }
+  .process-steps { grid-template-columns:repeat(2,1fr); gap:40px; }
+  .process-steps::before { display:none; }
+  .why { grid-template-columns:1fr; padding:72px 36px; gap:40px; }
+  .location-strip { grid-template-columns:1fr; padding:52px 36px; }
+  .contact { grid-template-columns:1fr; }
+  .contact-map { min-height:320px; }
+  .contact-details { padding:60px 36px; }
+  .hours-section { grid-template-columns:1fr; padding:72px 36px; gap:48px; }
+  .faq { grid-template-columns:1fr; padding:72px 36px; gap:40px; }
+  .footer-top { grid-template-columns:1fr 1fr; padding:52px 36px 40px; gap:32px; }
+  .footer-bottom { padding:18px 36px; }
+  .floating-pills { bottom:20px; right:16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-main">Garg Propmart</span>
+      <span class="nav-logo-sub">Real Estate · Gaur Yamuna City</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+918010250275" class="nav-cta">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+    Enquire Now
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Skyline SVG -->
+  <svg class="hero-skyline" viewBox="0 0 1400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+    <!-- Buildings -->
+    <rect x="0" y="300" width="1400" height="200" fill="rgba(26,46,66,0.6)"/>
+    <!-- Building 1 tall -->
+    <rect x="50" y="150" width="80" height="350" fill="rgba(26,95,138,0.15)" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+    <rect x="55" y="160" width="70" height="340" fill="rgba(26,46,66,0.4)"/>
+    <!-- Windows B1 -->
+    <rect x="62" y="175" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+    <rect x="80" y="175" width="12" height="8" fill="rgba(201,146,42,0.15)"/>
+    <rect x="98" y="175" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+    <rect x="62" y="195" width="12" height="8" fill="rgba(201,146,42,0.15)"/>
+    <rect x="80" y="195" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+    <rect x="98" y="195" width="12" height="8" fill="rgba(201,146,42,0.15)"/>
+    <rect x="62" y="215" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+    <rect x="80" y="215" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+    <rect x="62" y="235" width="12" height="8" fill="rgba(201,146,42,0.15)"/>
+    <rect x="98" y="235" width="12" height="8" fill="rgba(201,146,42,0.3)"/>
+
+    <!-- Building 2 -->
+    <rect x="160" y="220" width="110" height="280" fill="rgba(13,27,42,0.6)" stroke="rgba(26,95,138,0.1)" stroke-width="1"/>
+    <rect x="165" y="225" width="100" height="275" fill="rgba(26,46,66,0.4)"/>
+    <rect x="172" y="235" width="14" height="10" fill="rgba(42,128,184,0.25)"/>
+    <rect x="194" y="235" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="216" y="235" width="14" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="238" y="235" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="172" y="258" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="194" y="258" width="14" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="216" y="258" width="14" height="10" fill="rgba(42,128,184,0.25)"/>
+    <rect x="238" y="258" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="172" y="281" width="14" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="194" y="281" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="238" y="281" width="14" height="10" fill="rgba(42,128,184,0.25)"/>
+    <rect x="172" y="304" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="216" y="304" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="238" y="304" width="14" height="10" fill="rgba(42,128,184,0.2)"/>
+
+    <!-- Building 3 skyscraper -->
+    <rect x="300" y="80" width="70" height="420" fill="rgba(26,95,138,0.2)" stroke="rgba(26,95,138,0.15)" stroke-width="1"/>
+    <rect x="302" y="82" width="66" height="418" fill="rgba(13,35,55,0.5)"/>
+    <rect x="330" y="60" width="10" height="30" fill="rgba(26,95,138,0.4)"/>
+    <!-- Glass windows -->
+    <rect x="306" y="100" width="28" height="16" fill="rgba(42,128,184,0.2)"/>
+    <rect x="338" y="100" width="28" height="16" fill="rgba(42,128,184,0.3)"/>
+    <rect x="306" y="124" width="28" height="16" fill="rgba(42,128,184,0.3)"/>
+    <rect x="338" y="124" width="28" height="16" fill="rgba(42,128,184,0.15)"/>
+    <rect x="306" y="148" width="28" height="16" fill="rgba(201,146,42,0.25)"/>
+    <rect x="338" y="148" width="28" height="16" fill="rgba(42,128,184,0.25)"/>
+    <rect x="306" y="172" width="28" height="16" fill="rgba(42,128,184,0.2)"/>
+    <rect x="338" y="172" width="28" height="16" fill="rgba(201,146,42,0.2)"/>
+    <rect x="306" y="196" width="28" height="16" fill="rgba(42,128,184,0.3)"/>
+    <rect x="338" y="196" width="28" height="16" fill="rgba(42,128,184,0.3)"/>
+    <rect x="306" y="220" width="28" height="16" fill="rgba(42,128,184,0.15)"/>
+    <rect x="338" y="220" width="28" height="16" fill="rgba(201,146,42,0.25)"/>
+
+    <!-- Building 4 wide -->
+    <rect x="400" y="190" width="140" height="310" fill="rgba(13,27,42,0.5)" stroke="rgba(26,95,138,0.08)" stroke-width="1"/>
+    <rect x="430" y="140" width="80" height="360" fill="rgba(26,46,66,0.4)" stroke="rgba(26,95,138,0.1)" stroke-width="1"/>
+    <rect x="460" y="110" width="20" height="40" fill="rgba(26,95,138,0.3)"/>
+    <!-- Windows -->
+    <rect x="408" y="205" width="16" height="10" fill="rgba(42,128,184,0.25)"/>
+    <rect x="432" y="205" width="16" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="456" y="205" width="16" height="10" fill="rgba(201,146,42,0.3)"/>
+    <rect x="480" y="205" width="16" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="504" y="205" width="16" height="10" fill="rgba(42,128,184,0.3)"/>
+    <rect x="408" y="226" width="16" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="432" y="226" width="16" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="456" y="226" width="16" height="10" fill="rgba(42,128,184,0.3)"/>
+    <rect x="480" y="226" width="16" height="10" fill="rgba(201,146,42,0.25)"/>
+    <rect x="504" y="226" width="16" height="10" fill="rgba(42,128,184,0.35)"/>
+
+    <!-- Right side buildings -->
+    <rect x="900" y="130" width="90" height="370" fill="rgba(26,95,138,0.18)" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+    <rect x="906" y="135" width="78" height="365" fill="rgba(13,35,55,0.5)"/>
+    <rect x="940" y="110" width="12" height="30" fill="rgba(26,95,138,0.5)"/>
+    <rect x="912" y="150" width="16" height="12" fill="rgba(42,128,184,0.3)"/>
+    <rect x="934" y="150" width="16" height="12" fill="rgba(201,146,42,0.3)"/>
+    <rect x="956" y="150" width="16" height="12" fill="rgba(42,128,184,0.2)"/>
+    <rect x="912" y="173" width="16" height="12" fill="rgba(42,128,184,0.25)"/>
+    <rect x="934" y="173" width="16" height="12" fill="rgba(42,128,184,0.35)"/>
+    <rect x="956" y="173" width="16" height="12" fill="rgba(201,146,42,0.25)"/>
+    <rect x="912" y="196" width="16" height="12" fill="rgba(201,146,42,0.3)"/>
+    <rect x="934" y="196" width="16" height="12" fill="rgba(42,128,184,0.2)"/>
+    <rect x="956" y="196" width="16" height="12" fill="rgba(42,128,184,0.3)"/>
+    <rect x="912" y="219" width="16" height="12" fill="rgba(42,128,184,0.35)"/>
+    <rect x="956" y="219" width="16" height="12" fill="rgba(42,128,184,0.25)"/>
+
+    <rect x="1020" y="200" width="110" height="300" fill="rgba(13,27,42,0.55)" stroke="rgba(26,95,138,0.1)" stroke-width="1"/>
+    <rect x="1027" y="207" width="96" height="293" fill="rgba(26,46,66,0.35)"/>
+    <rect x="1033" y="217" width="18" height="12" fill="rgba(42,128,184,0.3)"/>
+    <rect x="1059" y="217" width="18" height="12" fill="rgba(42,128,184,0.2)"/>
+    <rect x="1085" y="217" width="18" height="12" fill="rgba(201,146,42,0.25)"/>
+    <rect x="1111" y="217" width="18" height="12" fill="rgba(42,128,184,0.35)"/>
+    <rect x="1033" y="240" width="18" height="12" fill="rgba(201,146,42,0.3)"/>
+    <rect x="1059" y="240" width="18" height="12" fill="rgba(42,128,184,0.3)"/>
+    <rect x="1085" y="240" width="18" height="12" fill="rgba(42,128,184,0.2)"/>
+    <rect x="1111" y="240" width="18" height="12" fill="rgba(42,128,184,0.25)"/>
+
+    <rect x="1170" y="160" width="80" height="340" fill="rgba(26,95,138,0.15)" stroke="rgba(26,95,138,0.1)" stroke-width="1"/>
+    <rect x="1175" y="165" width="70" height="335" fill="rgba(13,35,55,0.45)"/>
+    <rect x="1200" y="140" width="10" height="28" fill="rgba(26,95,138,0.4)"/>
+    <rect x="1181" y="178" width="14" height="10" fill="rgba(42,128,184,0.3)"/>
+    <rect x="1201" y="178" width="14" height="10" fill="rgba(201,146,42,0.25)"/>
+    <rect x="1221" y="178" width="14" height="10" fill="rgba(42,128,184,0.35)"/>
+    <rect x="1181" y="200" width="14" height="10" fill="rgba(42,128,184,0.2)"/>
+    <rect x="1201" y="200" width="14" height="10" fill="rgba(42,128,184,0.3)"/>
+    <rect x="1221" y="200" width="14" height="10" fill="rgba(201,146,42,0.3)"/>
+
+    <!-- Ground -->
+    <rect x="0" y="490" width="1400" height="10" fill="rgba(26,95,138,0.1)"/>
+    <!-- Moon/light glow -->
+    <circle cx="1100" cy="80" r="40" fill="rgba(201,146,42,0.06)"/>
+    <circle cx="1100" cy="80" r="25" fill="rgba(201,146,42,0.04)"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Now Open · Gaur Yamuna City</span>
+    </div>
+    <p class="hero-eyebrow">Real Estate Consultants</p>
+    <h1 class="hero-title">
+      <span>Find Your</span>
+      <span>Dream <em>Property</em></span>
+    </h1>
+    <p class="hero-sub">Garg Propmart</p>
+    <p class="hero-desc">Your trusted real estate partner in Gaur Yamuna City — helping families and investors find the perfect residential and commercial property with expertise, transparency, and care.</p>
+    <div class="hero-btns">
+      <a href="tel:+918010250275" class="btn-gold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+        Call Us Now
+      </a>
+      <a href="#services" class="btn-outline-white">Explore Services</a>
+    </div>
+  </div>
+
+  <!-- Floating info card -->
+  <div class="hero-card-wrap">
+    <div class="hero-stat-card">
+      <div class="hsc-row">
+        <span class="hsc-label">Location</span>
+        <span class="hsc-val">GYC Galleria, <span>Gaur Yamuna City</span></span>
+      </div>
+      <div class="hsc-row">
+        <span class="hsc-label">Office</span>
+        <span class="hsc-val">S-68, 2nd Floor</span>
+      </div>
+      <div class="hsc-row">
+        <span class="hsc-label">Hours Today</span>
+        <span class="hsc-val"><span>9 AM – 7 PM</span></span>
+      </div>
+      <div class="hsc-row">
+        <span class="hsc-label">Phone / WhatsApp</span>
+        <span class="hsc-val"><span>80102 50275</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item">Residential Properties <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Commercial Spaces <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Plots & Land <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Rental Assistance <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Home Loans Advisory <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Gaur Yamuna City <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Open All Days <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Residential Properties <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Commercial Spaces <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Plots & Land <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Rental Assistance <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Home Loans Advisory <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Gaur Yamuna City <span class="ticker-dot"></span></div>
+    <div class="ticker-item">Open All Days <span class="ticker-dot"></span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item reveal">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.1s">
+    <div class="stat-num">GYC</div>
+    <div class="stat-label">Gaur Yamuna City</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.2s">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Days a Week</div>
+  </div>
+  <div class="stat-item reveal" style="transition-delay:.3s">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Transparent Deals</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-left">
+    <!-- Building/city SVG illustration -->
+    <div class="about-illustration reveal">
+      <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:320px;opacity:0.8;">
+        <!-- City block illustration -->
+        <rect x="20" y="60" width="50" height="120" fill="rgba(26,95,138,0.25)" stroke="rgba(26,95,138,0.3)" stroke-width="1" rx="2"/>
+        <rect x="23" y="63" width="44" height="117" fill="rgba(13,27,42,0.6)"/>
+        <!-- windows -->
+        <rect x="27" y="70" width="8" height="6" fill="rgba(201,146,42,0.4)"/>
+        <rect x="40" y="70" width="8" height="6" fill="rgba(42,128,184,0.4)"/>
+        <rect x="53" y="70" width="8" height="6" fill="rgba(201,146,42,0.3)"/>
+        <rect x="27" y="84" width="8" height="6" fill="rgba(42,128,184,0.4)"/>
+        <rect x="40" y="84" width="8" height="6" fill="rgba(201,146,42,0.4)"/>
+        <rect x="53" y="84" width="8" height="6" fill="rgba(42,128,184,0.3)"/>
+        <rect x="27" y="98" width="8" height="6" fill="rgba(42,128,184,0.3)"/>
+        <rect x="40" y="98" width="8" height="6" fill="rgba(42,128,184,0.4)"/>
+        <rect x="53" y="98" width="8" height="6" fill="rgba(201,146,42,0.4)"/>
+
+        <!-- Tall building -->
+        <rect x="90" y="20" width="45" height="160" fill="rgba(26,95,138,0.3)" stroke="rgba(26,95,138,0.35)" stroke-width="1" rx="2"/>
+        <rect x="93" y="23" width="39" height="157" fill="rgba(13,35,55,0.7)"/>
+        <rect x="108" y="5" width="8" height="20" fill="rgba(26,95,138,0.5)"/>
+        <rect x="97" y="33" width="10" height="8" fill="rgba(42,128,184,0.35)"/>
+        <rect x="113" y="33" width="10" height="8" fill="rgba(201,146,42,0.35)"/>
+        <rect x="97" y="49" width="10" height="8" fill="rgba(42,128,184,0.4)"/>
+        <rect x="113" y="49" width="10" height="8" fill="rgba(42,128,184,0.3)"/>
+        <rect x="97" y="65" width="10" height="8" fill="rgba(201,146,42,0.35)"/>
+        <rect x="113" y="65" width="10" height="8" fill="rgba(42,128,184,0.35)"/>
+        <rect x="97" y="81" width="10" height="8" fill="rgba(42,128,184,0.3)"/>
+        <rect x="113" y="81" width="10" height="8" fill="rgba(201,146,42,0.4)"/>
+        <rect x="97" y="97" width="10" height="8" fill="rgba(42,128,184,0.4)"/>
+        <rect x="113" y="97" width="10" height="8" fill="rgba(42,128,184,0.3)"/>
+        <rect x="97" y="113" width="10" height="8" fill="rgba(201,146,42,0.3)"/>
+        <rect x="113" y="113" width="10" height="8" fill="rgba(42,128,184,0.35)"/>
+
+        <!-- House icon -->
+        <rect x="160" y="90" width="70" height="90" fill="rgba(201,146,42,0.15)" stroke="rgba(201,146,42,0.3)" stroke-width="1" rx="2"/>
+        <rect x="163" y="93" width="64" height="87" fill="rgba(13,27,42,0.6)"/>
+        <polygon points="145,92 195,50 245,92" fill="rgba(201,146,42,0.2)" stroke="rgba(201,146,42,0.35)" stroke-width="1"/>
+        <!-- Door -->
+        <rect x="184" y="140" width="18" height="40" fill="rgba(201,146,42,0.25)" rx="2"/>
+        <circle cx="198" cy="160" r="2" fill="rgba(201,146,42,0.6)"/>
+        <!-- Windows -->
+        <rect x="167" y="105" width="16" height="12" fill="rgba(42,128,184,0.3)" rx="1"/>
+        <rect x="213" y="105" width="16" height="12" fill="rgba(42,128,184,0.3)" rx="1"/>
+
+        <!-- Ground -->
+        <line x1="10" y1="180" x2="290" y2="180" stroke="rgba(26,95,138,0.2)" stroke-width="1"/>
+        <!-- Stars/moon -->
+        <circle cx="260" cy="25" r="8" fill="rgba(201,146,42,0.12)"/>
+        <circle cx="260" cy="25" r="5" fill="rgba(201,146,42,0.08)"/>
+        <circle cx="15" cy="35" r="2" fill="rgba(201,146,42,0.3)"/>
+        <circle cx="150" cy="15" r="1.5" fill="rgba(255,255,255,0.2)"/>
+        <circle cx="270" cy="55" r="1.5" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+    </div>
+    <div class="stag reveal" style="--c:rgba(42,128,184,0.8)">
+      <span style="color:rgba(42,128,184,0.8)">About Us</span>
+    </div>
+    <h2 class="sh sh-w reveal">Your Trusted <em>Property</em> Partner</h2>
+    <p class="about-body reveal">
+      Garg Propmart is a dedicated real estate consultancy based in the heart of Gaur Yamuna City. We specialise in connecting buyers, sellers, and renters with their ideal properties — with complete honesty and professional guidance every step of the way.
+    </p>
+  </div>
+  <div class="about-right">
+    <div class="stag reveal"><span>Why Garg Propmart</span></div>
+    <h2 class="sh reveal">Committed to <em>Your Goals</em></h2>
+    <p style="font-family:'Fraunces',serif;font-size:1rem;font-style:italic;line-height:1.9;color:var(--muted);margin-top:20px;" class="reveal">
+      Whether you're a first-time buyer, a seasoned investor, or looking to rent — we bring deep local knowledge, genuine relationships, and end-to-end support.
+    </p>
+    <div class="about-feature reveal">
+      <div class="af-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="af-text">
+        <h4>Deep Local Expertise</h4>
+        <p>Years of experience in Gaur Yamuna City's real estate market — we know every project, sector, and price trend intimately.</p>
+      </div>
+    </div>
+    <div class="about-feature reveal" style="transition-delay:.1s">
+      <div class="af-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="af-text">
+        <h4>Transparent & Honest</h4>
+        <p>No hidden charges. No false promises. We believe the best property deal is one where both buyer and seller walk away happy.</p>
+      </div>
+    </div>
+    <div class="about-feature reveal" style="transition-delay:.2s">
+      <div class="af-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="af-text">
+        <h4>End-to-End Support</h4>
+        <p>From your first site visit to agreement signing and possession — we stand by you through every step of the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="stag reveal" style="justify-content:center"><span>What We Do</span></div>
+  <h2 class="sh reveal">Our <em>Services</em></h2>
+  <p style="font-family:'Fraunces',serif;font-size:1rem;font-style:italic;color:var(--muted);margin-top:12px;max-width:480px;margin-left:auto;margin-right:auto;" class="reveal">
+    Full-service real estate consulting tailored for buyers, sellers, renters, and investors.
+  </p>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-num">01</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <h3>Residential Sales</h3>
+      <p>Apartments, villas, builder floors — we help you find and close the right home deal in Gaur Yamuna City at the best market price.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.08s">
+      <div class="svc-num">02</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+      <h3>Commercial Properties</h3>
+      <p>Office spaces, shops, showrooms, and commercial plots in GYC Galleria and surrounding commercial hubs — for businesses of all sizes.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.16s">
+      <div class="svc-num">03</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <h3>Plot & Land Deals</h3>
+      <p>Residential and commercial plots across Gaur Yamuna City — ideal for self-construction or investment. We guide you on RERA-approved options.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.08s">
+      <div class="svc-num">04</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+      <h3>Rental Services</h3>
+      <p>Helping tenants find verified rental homes and landlords find reliable tenants — with proper documentation and agreements.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.16s">
+      <div class="svc-num">05</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <h3>Home Loan Assistance</h3>
+      <p>We connect buyers with trusted banking partners for home loans, ensuring smooth sanction and minimal documentation stress.</p>
+    </div>
+    <div class="svc-card reveal" style="transition-delay:.24s">
+      <div class="svc-num">06</div>
+      <div class="svc-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3>Investment Advisory</h3>
+      <p>Strategic property investment guidance — identifying high-return projects, upcoming sectors, and the best time to buy or sell in GYC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY TYPES -->
+<section id="properties" class="prop-types">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.04;" viewBox="0 0 800 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse">
+        <line x1="50" y1="0" x2="50" y2="50" stroke="#2A80B8" stroke-width="0.5"/>
+        <line x1="0" y1="50" x2="50" y2="50" stroke="#2A80B8" stroke-width="0.5"/>
+      </pattern>
+    </defs>
+    <rect width="800" height="500" fill="url(#grid)"/>
+  </svg>
+  <div style="position:relative;z-index:1;text-align:center;">
+    <div class="stag reveal" style="justify-content:center"><span style="color:var(--blue-light)">Property Types</span></div>
+    <h2 class="sh sh-w reveal">What We <em>Deal In</em></h2>
+  </div>
+  <div class="prop-grid">
+    <div class="prop-card reveal">
+      <div class="prop-card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h4>Flats & Apartments</h4>
+      <p>1BHK, 2BHK, 3BHK options across Gaur Yamuna City's top residential projects — ready to move and under-construction.</p>
+      <span class="prop-card-tag">Residential</span>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:.1s">
+      <div class="prop-card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      </div>
+      <h4>Shops & Offices</h4>
+      <p>Retail shops, office spaces, and SCO plots in GYC Galleria and other commercial zones — ideal for businesses and investors.</p>
+      <span class="prop-card-tag">Commercial</span>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:.2s">
+      <div class="prop-card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h4>Plots & Land</h4>
+      <p>Residential and commercial plots for construction or investment. RERA-registered and legally verified options available.</p>
+      <span class="prop-card-tag">Plots</span>
+    </div>
+    <div class="prop-card reveal" style="transition-delay:.3s">
+      <div class="prop-card-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h4>Rental Properties</h4>
+      <p>Furnished and unfurnished rental homes and commercial spaces in Gaur Yamuna City — vetted and ready for occupancy.</p>
+      <span class="prop-card-tag">Rentals</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="stag reveal" style="justify-content:center"><span>How It Works</span></div>
+  <h2 class="sh reveal">Your Journey to <em>Your Property</em></h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-circle">01</div>
+      <h3 class="step-title">Share Your Requirement</h3>
+      <p class="step-desc">Call or WhatsApp us with your budget, preferred location, and property type. Our team listens carefully to understand your exact needs.</p>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.12s">
+      <div class="step-circle">02</div>
+      <h3 class="step-title">Curated Options</h3>
+      <p class="step-desc">We shortlist the best-matched properties from our portfolio and arrange personalised site visits at your convenience.</p>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.24s">
+      <div class="step-circle">03</div>
+      <h3 class="step-title">Negotiation & Verification</h3>
+      <p class="step-desc">We handle price negotiations and guide you on legal verification, RERA checks, and documentation to protect your interest.</p>
+    </div>
+    <div class="process-step reveal" style="transition-delay:.36s">
+      <div class="step-circle">04</div>
+      <h3 class="step-title">Close the Deal</h3>
+      <p class="step-desc">Agreement, registration, loan assistance — we are with you until keys are in your hand and you're fully satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div>
+    <div class="stag reveal"><span style="color:var(--blue-light)">Why Choose Us</span></div>
+    <h2 class="sh sh-w reveal">The Garg Propmart <em>Advantage</em></h2>
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-n">01</div>
+        <div>
+          <h4>Local Market Knowledge</h4>
+          <p>We live and breathe Gaur Yamuna City real estate — from pricing trends to upcoming projects and the best sectors to invest in.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.1s">
+        <div class="why-n">02</div>
+        <div>
+          <h4>No-Pressure Experience</h4>
+          <p>We never rush you into a decision. Our goal is your best deal, not a quick commission — and our clients come back because of it.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.2s">
+        <div class="why-n">03</div>
+        <div>
+          <h4>Verified Listings Only</h4>
+          <p>Every property we recommend is legally verified, RERA-checked, and properly documented — so you invest with confidence.</p>
+        </div>
+      </div>
+      <div class="why-item reveal" style="transition-delay:.3s">
+        <div class="why-n">04</div>
+        <div>
+          <h4>Open 7 Days a Week</h4>
+          <p>We're available every day — including extended hours on Thursday — because your property search doesn't follow a 5-day week.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="why-visual">
+      <div class="why-visual-top">
+        <!-- ECG-like city graph -->
+        <svg viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;margin-bottom:24px;opacity:0.65;">
+          <!-- Bar chart of property prices rising -->
+          <rect x="10" y="70" width="20" height="30" fill="rgba(26,95,138,0.4)" rx="2"/>
+          <rect x="40" y="55" width="20" height="45" fill="rgba(26,95,138,0.5)" rx="2"/>
+          <rect x="70" y="45" width="20" height="55" fill="rgba(26,95,138,0.6)" rx="2"/>
+          <rect x="100" y="35" width="20" height="65" fill="rgba(26,95,138,0.7)" rx="2"/>
+          <rect x="130" y="25" width="20" height="75" fill="rgba(42,128,184,0.7)" rx="2"/>
+          <rect x="160" y="15" width="20" height="85" fill="rgba(42,128,184,0.8)" rx="2"/>
+          <rect x="190" y="8" width="20" height="92" fill="rgba(201,146,42,0.7)" rx="2"/>
+          <rect x="220" y="3" width="20" height="97" fill="rgba(201,146,42,0.85)" rx="2"/>
+          <!-- Trend line -->
+          <polyline points="20,70 50,55 80,45 110,35 140,25 170,15 200,8 230,3" fill="none" stroke="rgba(201,146,42,0.6)" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <!-- Axis -->
+          <line x1="5" y1="100" x2="275" y2="100" stroke="rgba(26,95,138,0.2)" stroke-width="1"/>
+          <text x="240" y="95" font-size="7" fill="rgba(201,146,42,0.6)" font-family="sans-serif">↗ Rising</text>
+        </svg>
+        <p class="why-quote">"Our job isn't done when the deal is signed — it's done when you're truly happy with your new property."</p>
+        <p class="why-cite">— Garg Propmart</p>
+      </div>
+      <div class="why-mini-grid">
+        <div class="wmg-item"><div class="wmg-num">500+</div><div class="wmg-label">Clients Served</div></div>
+        <div class="wmg-item"><div class="wmg-num">GYC</div><div class="wmg-label">Specialist</div></div>
+        <div class="wmg-item"><div class="wmg-num">7</div><div class="wmg-label">Days Open</div></div>
+        <div class="wmg-item"><div class="wmg-num">✓</div><div class="wmg-label">RERA Verified</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION STRIP -->
+<div class="location-strip">
+  <div>
+    <h2 class="ls-title">Strategically Located in<br><em>Gaur Yamuna City</em></h2>
+    <p class="ls-desc">Visit us at GYC Galleria Market, 2nd Floor, Office No. S-68 — right in the heart of one of NCR's fastest-growing townships. Easy to find, easy to reach.</p>
+  </div>
+  <div class="ls-right">
+    <a href="tel:+918010250275" class="btn-gold">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+      Call Now
+    </a>
+    <a href="https://wa.me/918010250275" target="_blank" style="display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font-size:0.72rem;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;padding:15px 30px;text-decoration:none;border-radius:3px;transition:background 0.3s;" onmouseover="this.style.background='#128C4A'" onmouseout="this.style.background='var(--navy)'">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.514 5.837L.057 23.998l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.661-.492-5.197-1.355l-.372-.221-3.862 1.013 1.033-3.759-.242-.385A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- HOURS -->
+<section class="hours-section">
+  <div>
+    <div class="stag reveal"><span>Office Hours</span></div>
+    <h2 class="sh reveal">When to <em>Visit Us</em></h2>
+    <p style="font-size:0.85rem;line-height:1.8;color:var(--muted);margin-top:14px;max-width:340px;" class="reveal">
+      We're available six days a week with regular hours, and offer extended hours every Thursday so you never have to miss an opportunity.
+    </p>
+    <div class="hours-table reveal">
+      <div class="hours-row">
+        <span class="hday">Monday – Wednesday</span>
+        <span class="htime">9:00 AM – 7:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hday">Thursday <span class="hbadge">Extended</span></span>
+        <span class="htime">9:00 AM – 9:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hday">Friday – Sunday</span>
+        <span class="htime">9:00 AM – 7:00 PM</span>
+      </div>
+    </div>
+  </div>
+  <div class="reveal">
+    <div class="hours-visual-box">
+      <!-- Animated clock visual -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:140px;display:block;margin:0 auto 28px;opacity:0.7;">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(26,95,138,0.25)" stroke-width="2"/>
+        <circle cx="100" cy="100" r="76" fill="rgba(26,95,138,0.05)" stroke="rgba(26,95,138,0.15)" stroke-width="1"/>
+        <line x1="100" y1="20" x2="100" y2="30" stroke="rgba(26,95,138,0.5)" stroke-width="2"/>
+        <line x1="180" y1="100" x2="170" y2="100" stroke="rgba(26,95,138,0.5)" stroke-width="2"/>
+        <line x1="100" y1="180" x2="100" y2="170" stroke="rgba(26,95,138,0.5)" stroke-width="2"/>
+        <line x1="20" y1="100" x2="30" y2="100" stroke="rgba(26,95,138,0.5)" stroke-width="2"/>
+        <line x1="100" y1="100" x2="60" y2="148" stroke="rgba(201,146,42,0.7)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="100" y2="35" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="100" cy="100" r="5" fill="var(--gold)"/>
+        <circle cx="100" cy="100" r="2" fill="#fff"/>
+      </svg>
+      <div style="text-align:center;">
+        <div style="font-family:'Fraunces',serif;font-size:1.5rem;color:#fff;font-weight:300;line-height:1.2;">Open <em style="font-style:italic;color:var(--gold-light);">All Days</em></div>
+        <div style="font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-top:8px;">Including Sundays</div>
+        <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(26,95,138,0.15);">
+          <div style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold-light);">9:00 AM – 7:00 PM</div>
+          <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-top:4px;">Regular Hours</div>
+          <div style="font-family:'Fraunces',serif;font-size:1.1rem;color:var(--gold-light);margin-top:14px;">9:00 AM – 9:00 PM</div>
+          <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-top:4px;">Thursday Extended</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <!-- Map illustration -->
+  <div class="contact-map">
+    <svg width="100%" height="100%" viewBox="0 0 500 540" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;">
+      <rect width="500" height="540" fill="#0D1B2A"/>
+      <!-- Grid roads -->
+      <line x1="0" y1="100" x2="500" y2="100" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+      <line x1="0" y1="200" x2="500" y2="200" stroke="rgba(26,95,138,0.1)" stroke-width="0.5"/>
+      <line x1="0" y1="270" x2="500" y2="270" stroke="rgba(26,95,138,0.15)" stroke-width="1.5"/>
+      <line x1="0" y1="370" x2="500" y2="370" stroke="rgba(26,95,138,0.1)" stroke-width="0.5"/>
+      <line x1="0" y1="450" x2="500" y2="450" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+      <line x1="80" y1="0" x2="80" y2="540" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+      <line x1="200" y1="0" x2="200" y2="540" stroke="rgba(26,95,138,0.1)" stroke-width="0.5"/>
+      <line x1="260" y1="0" x2="260" y2="540" stroke="rgba(26,95,138,0.15)" stroke-width="1.5"/>
+      <line x1="380" y1="0" x2="380" y2="540" stroke="rgba(26,95,138,0.1)" stroke-width="0.5"/>
+      <line x1="450" y1="0" x2="450" y2="540" stroke="rgba(26,95,138,0.12)" stroke-width="1"/>
+      <!-- Road fills -->
+      <rect x="0" y="263" width="500" height="14" fill="rgba(26,95,138,0.1)"/>
+      <rect x="254" y="0" width="12" height="540" fill="rgba(26,95,138,0.1)"/>
+      <!-- Blocks -->
+      <rect x="84" y="104" width="112" height="92" fill="rgba(26,46,66,0.4)" stroke="rgba(26,95,138,0.1)" stroke-width="0.5"/>
+      <rect x="84" y="278" width="112" height="88" fill="rgba(26,46,66,0.35)" stroke="rgba(26,95,138,0.08)" stroke-width="0.5"/>
+      <rect x="270" y="104" width="106" height="92" fill="rgba(26,46,66,0.35)"/>
+      <rect x="270" y="278" width="106" height="88" fill="rgba(26,46,66,0.4)"/>
+      <rect x="84" y="378" width="112" height="68" fill="rgba(26,46,66,0.3)"/>
+      <rect x="270" y="378" width="106" height="68" fill="rgba(26,46,66,0.3)"/>
+      <!-- GYC Label -->
+      <text x="140" y="155" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(42,128,184,0.3)" letter-spacing="1">GYC SECTOR</text>
+      <text x="323" y="155" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(42,128,184,0.3)" letter-spacing="1">GALLERIA</text>
+      <!-- Pin -->
+      <g transform="translate(260,270)">
+        <circle r="30" fill="rgba(26,95,138,0.2)" stroke="rgba(26,95,138,0.3)" stroke-width="1"/>
+        <path d="M0,-22 C-13,-22 -22,-13 -22,0 C-22,16 0,32 0,32 C0,32 22,16 22,0 C22,-13 13,-22 0,-22 Z" fill="var(--blue)" opacity="0.95"/>
+        <rect x="-4" y="-11" width="8" height="14" rx="1.5" fill="#fff" opacity="0.9"/>
+        <rect x="-9" y="-5.5" width="18" height="7" rx="1.5" fill="#fff" opacity="0.9"/>
+      </g>
+      <!-- Label box -->
+      <rect x="165" y="318" width="190" height="48" rx="5" fill="rgba(10,25,40,0.92)" stroke="rgba(26,95,138,0.35)" stroke-width="1"/>
+      <text x="260" y="337" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="rgba(42,128,184,0.9)" letter-spacing="0.5">Garg Propmart</text>
+      <text x="260" y="355" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,0.3)" letter-spacing="0.3">S-68, GYC Galleria, Gaur Yamuna City</text>
+    </svg>
+    <a href="https://maps.google.com/?q=GYC+Galleria+Gaur+Yamuna+City" target="_blank"
+       style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:2;
+              display:inline-flex;align-items:center;gap:8px;
+              background:var(--gold);color:var(--navy);
+              font-family:'Outfit',sans-serif;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+              padding:11px 22px;text-decoration:none;border-radius:3px;
+              font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,0.3);">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      Get Directions
+    </a>
+  </div>
+
+  <div class="contact-details">
+    <div class="stag reveal"><span style="color:var(--blue-light)">Find Us</span></div>
+    <h2 class="sh sh-w reveal">Visit Our <em>Office</em></h2>
+    <div style="margin-top:36px;">
+      <div class="ci reveal">
+        <div class="ci-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div class="ci-text">
+          <small>Address</small>
+          <span>2nd Floor, Office No. S-68<br>GYC Galleria Market<br>Gaur Yamuna City, UP 203201</span>
+        </div>
+      </div>
+      <div class="ci reveal">
+        <div class="ci-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <div class="ci-text">
+          <small>Office Hours</small>
+          <span>Mon–Wed, Fri–Sun: 9 AM – 7 PM<br>Thursday: 9 AM – 9 PM (Extended)</span>
+        </div>
+      </div>
+      <div class="ci reveal">
+        <div class="ci-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg></div>
+        <div class="ci-text">
+          <small>Phone</small>
+          <a href="tel:+918010250275">+91 80102 50275</a>
+        </div>
+      </div>
+      <div class="ci reveal">
+        <div class="ci-icon" style="color:#25D366;border-color:rgba(37,211,102,0.2);background:rgba(37,211,102,0.06);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.514 5.837L.057 23.998l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.661-.492-5.197-1.355l-.372-.221-3.862 1.013 1.033-3.759-.242-.385A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </div>
+        <div class="ci-text">
+          <small>WhatsApp</small>
+          <a href="https://wa.me/918010250275" target="_blank" style="color:rgba(37,211,102,0.7)">+91 80102 50275</a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-ctas">
+      <a href="tel:+918010250275" class="cta-call">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+        Call Now
+      </a>
+      <a href="https://wa.me/918010250275" target="_blank" class="cta-wa">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.514 5.837L.057 23.998l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.661-.492-5.197-1.355l-.372-.221-3.862 1.013 1.033-3.759-.242-.385A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div>
+    <div class="stag reveal"><span>FAQ</span></div>
+    <h2 class="sh reveal">Common <em>Questions</em></h2>
+    <p style="font-size:0.82rem;line-height:1.8;color:var(--muted);margin-top:14px;" class="reveal">Still unsure? Call or WhatsApp us at 80102 50275.</p>
+    <!-- Building icon decoration -->
+    <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" style="width:130px;margin-top:40px;opacity:0.1;display:block;">
+      <rect x="55" y="30" width="50" height="170" fill="var(--blue)" rx="3"/>
+      <rect x="15" y="80" width="40" height="120" fill="var(--blue)" rx="2"/>
+      <rect x="105" y="60" width="45" height="140" fill="var(--blue)" rx="2"/>
+      <rect x="60" y="10" width="8" height="25" fill="var(--gold)"/>
+      <rect x="20" y="90" width="8" height="6" fill="#fff" opacity="0.4"/>
+      <rect x="34" y="90" width="8" height="6" fill="#fff" opacity="0.3"/>
+      <rect x="62" y="42" width="8" height="6" fill="#fff" opacity="0.4"/>
+      <rect x="76" y="42" width="8" height="6" fill="#fff" opacity="0.3"/>
+      <rect x="90" y="42" width="8" height="6" fill="#fff" opacity="0.4"/>
+      <rect x="108" y="72" width="8" height="6" fill="#fff" opacity="0.3"/>
+      <rect x="122" y="72" width="8" height="6" fill="#fff" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="faq-items reveal">
+    <div class="faq-item">
+      <div class="faq-q">What areas do you serve? <span class="faq-plus">+</span></div>
+      <div class="faq-a">We primarily specialise in Gaur Yamuna City and its sectors. We also assist with properties in nearby areas of Greater Noida and Yamuna Expressway corridor.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you deal in both residential and commercial properties? <span class="faq-plus">+</span></div>
+      <div class="faq-a">Yes. We handle flats, apartments, villas, plots, shops, offices, and commercial spaces. Whether you're buying for personal use or investment, we have options for you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are the properties RERA registered? <span class="faq-plus">+</span></div>
+      <div class="faq-a">We deal only in RERA-registered and legally verified properties. Our team conducts thorough due diligence before recommending any project to our clients.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can you help with home loans? <span class="faq-plus">+</span></div>
+      <div class="faq-a">Absolutely. We work with trusted banking and NBFC partners to help you get the best home loan deals — with assistance in documentation and loan processing.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What are your office hours? <span class="faq-plus">+</span></div>
+      <div class="faq-a">We are open Monday to Sunday. Regular hours are 9 AM to 7 PM. On Thursdays, we offer extended hours from 9 AM to 9 PM for your convenience.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is there a fee for your consultation? <span class="faq-plus">+</span></div>
+      <div class="faq-a">Initial consultations and property shortlisting are completely free. Our brokerage is standard and fully transparent — discussed upfront with no hidden charges.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Garg <em>Propmart</em></h3>
+      <p style="font-size:0.72rem;color:rgba(255,255,255,0.22);margin-top:4px;">Real Estate Consultants · Gaur Yamuna City</p>
+      <p>Your trusted property partner in GYC — helping families and investors find the right deal with honesty and expertise.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li>Residential Sales</li>
+        <li>Commercial Properties</li>
+        <li>Plot & Land Deals</li>
+        <li>Rental Services</li>
+        <li>Home Loan Help</li>
+        <li>Investment Advisory</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li>Mon–Wed: 9 AM – 7 PM</li>
+        <li>Thursday: 9 AM – 9 PM</li>
+        <li>Fri–Sun: 9 AM – 7 PM</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+918010250275">80102 50275</a></li>
+        <li><a href="https://wa.me/918010250275" target="_blank">WhatsApp</a></li>
+        <li style="line-height:1.7;color:rgba(255,255,255,0.22);font-size:0.76rem;margin-top:6px;">S-68, 2nd Floor<br>GYC Galleria Market<br>Gaur Yamuna City 203201</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Garg Propmart · Real Estate Consultants · Gaur Yamuna City · All Rights Reserved</span>
+    <span class="footer-tagline">Your Property, Our Priority ⌂</span>
+  </div>
+</footer>
+
+<!-- FLOATING PILLS -->
+<div class="floating-pills">
+  <a href="tel:+918010250275" class="fpill fpill-call">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-8-8 19.79 19.79 0 01-3.07-8.68A2 2 0 012 3h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 10.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 18z"/></svg>
+    Call Us
+  </a>
+  <a href="https://wa.me/918010250275" target="_blank" class="fpill fpill-wa">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.549 4.107 1.514 5.837L.057 23.998l6.305-1.654A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.661-.492-5.197-1.355l-.372-.221-3.862 1.013 1.033-3.759-.242-.385A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+// Nav scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
